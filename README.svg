@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IBNU.SYS // Portofolio Cyber TKJ - Muhammad Ibnu Jadid</title>
+
+    <!-- Google Fonts: Orbitron, JetBrains Mono, Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@500;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            bg: '#050811',
+                            panel: '#0a0f1c',
+                            card: '#0d1425',
+                            cyan: '#00f0ff',
+                            green: '#00ff88',
+                            purple: '#9d4edd',
+                            border: 'rgba(0, 240, 255, 0.2)'
+                        }
+                    },            
+                    fontFamily: {
+                        orbitron: ['Orbitron', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base Cyber Styling & Custom Scrollbar */
+        body {
+            background-color: #050811;
+            color: #e2e8f0;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050811;
+        }
+        ::-webkit-scrollbar-thumb {
+background: rgba(0, 240, 255, 0.3);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 240, 255, 0.6);
+        }
+
+        /* Subtle Cyber Grid Overlay */
+        .cyber-grid {
+            background-image: 
+                linear-gradient(to right, rgba(0, 240, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 240, 255, 0.04) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Cyber Panel Glow & Hover */
+        .cyber-card {
+            background: rgba(10, 15, 28, 0.82);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 240, 255, 0.18);
+            transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+        }
+        .cyber-card:hover {
+            border-color: rgba(0, 240, 255, 0.65);
+            box-shadow: 0 0 25px rgba(0, 240, 255, 0.15), inset 0 0 15px rgba(0, 240, 255, 0.05);
+            transform: translateY(-4px);
+        }
+
+        /* Glitch Effect for Hero Title */
+        .glitch-text {
+            position: relative;
+            display: inline-block;
+            color: #ffffff;
+            text-shadow: 0 0 12px rgba(0, 240, 255, 0.4);
+        }
+        .glitch-text::before,
+        .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+        }
+        .glitch-text::before {
+            left: 2px;
+            text-shadow: -2px 0 #00f0ff;
+            clip: rect(24px, 550px, 90px, 0);
+            animation: glitch-anim-1 3.5s infinite linear alternate-reverse;
+        }
+        .glitch-text::after {
+            left: -2px;
+            text-shadow: -2px 0 #9d4edd;
+            clip: rect(85px, 550px, 140px, 0);
+            animation: glitch-anim-2 2.8s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim-1 {
+            0% { clip: rect(12px, 9999px, 34px, 0); }
+            20% { clip: rect(62px, 9999px, 78px, 0); }
+            40% { clip: rect(18px, 9999px, 45px, 0); }
+            60% { clip: rect(80px, 9999px, 95px, 0); }
+            80% { clip: rect(5px, 9999px, 22px, 0); }
+            100% { clip: rect(48px, 9999px, 68px, 0); }
+        }
+        @keyframes glitch-anim-2 {
+            0% { clip: rect(65px, 9999px, 88px, 0); }
+            25% { clip: rect(10px, 9999px, 30px, 0); }
+            50% { clip: rect(50px, 9999px, 72px, 0); }
+            75% { clip: rect(25px, 9999px, 40px, 0); }
+            100% { clip: rect(75px, 9999px, 98px, 0); }
+        }
+
+        /* Typing Cursor Blink */
+        .typing-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.15em;
+            background-color: #00ff88;
+            vertical-align: middle;
+            margin-left: 4px;
+            animation: blink 0.8s infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 0.75s ease-out, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Skill Progress Bar Fill */
+        .skill-fill {
+            width: 0%;
+            transition: width 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Radar Sweep Animation */
+        .radar-sweep {
+            transform-origin: 180px 180px;
+            animation: radar-spin 5s linear infinite;
+        }
+        @keyframes radar-spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .node-pulse {
+            animation: pulse-ring 2.4s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+            transform-origin: center;
+        }
+        @keyframes pulse-ring {
+            0% { opacity: 0.9; stroke-width: 2; }
+            50% { opacity: 0.35; stroke-width: 5; }
+            100% { opacity: 0.9; stroke-width: 2; }
+        }
+
+        /* Data Packet Flow along SVG lines */
+        .packet-flow {
+            stroke-dasharray: 6 14;
+            animation: dash-flow 2s linear infinite;
+        }
+        @keyframes dash-flow {
+            to { stroke-dashoffset: -40; }
+        }
+    </style>
+</head>
+<body class="cyber-grid relative selection:bg-cyber-cyan/30 selection:text-cyber-cyan">
+
+    <!-- Interactive Cyber Network Background Canvas -->
+    <canvas id="cyber-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Sticky Cyber Navbar -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-cyber-bg/85 backdrop-blur-md border-b border-cyber-cyan/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Logo & Status -->
+                <a href="#beranda" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-lg bg-cyber-cyan/10 border border-cyber-cyan/50 flex items-center justify-center text-cyber-cyan group-hover:shadow-[0_0_15px_rgba(0,240,255,0.5)] transition-all">
+                        <i class="fa-solid fa-network-wired text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="font-orbitron font-bold text-base sm:text-lg tracking-wider text-white block leading-none">
+                            IBNU<span class="text-cyber-cyan">.SYS</span> <span class="text-cyber-green text-xs font-mono">// TKJ</span>
+                        </span>
+                        <span class="text-[10px] font-mono text-cyber-green/90 flex items-center gap-1.5 mt-1">
+                            <span class="w-2 h-2 rounded-full bg-cyber-green animate-pulse"></span>
+                            SYSTEM: ONLINE // TKJ-NODE
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-1 lg:gap-2 font-mono text-sm">
+                    <a href="#beranda" class="px-3 py-2 rounded-lg text-slate-300 hover:text-cyber-cyan hover:bg-cyber-cyan/10 transition-all">Beranda</a>
+                    <a href="#tentang" class="px-3 py-2 rounded-lg text-slate-300 hover:text-cyber-cyan hover:bg-cyber-cyan/10 transition-all">Tentang</a>
+                    <a href="#keahlian" class="px-3 py-2 rounded-lg text-slate-300 hover:text-cyber-cyan hover:bg-cyber-cyan/10 transition-all">Keahlian</a>
+                    <a href="#proyek" class="px-3 py-2 rounded-lg text-slate-300 hover:text-cyber-cyan hover:bg-cyber-cyan/10 transition-all">Proyek</a>
+                    <a href="#terminal" class="px-3 py-2 rounded-lg text-cyber-green hover:bg-cyber-green/10 transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-terminal text-xs"></i> Terminal
+                    </a>
+                    <a href="#kontak" class="ml-2 px-4 py-2 rounded-lg bg-cyber-cyan/15 border border-cyber-cyan/50 text-cyber-cyan hover:bg-cyber-cyan hover:text-cyber-bg font-semibold transition-all shadow-[0_0_12px_rgba(0,240,255,0.2)]">
+                        Kontak
+                    </a>
+                </nav>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-lg border border-cyber-cyan/30 text-cyber-cyan hover:bg-cyber-cyan/10 transition-colors">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cyber-panel/95 backdrop-blur-xl border-b border-cyber-cyan/20 px-4 pt-2 pb-5 space-y-2 font-mono text-sm">
+            <a href="#beranda" class="mobile-link block px-4 py-3 rounded-lg text-slate-200 hover:bg-cyber-cyan/10 hover:text-cyber-cyan">01. Beranda</a>
+            <a href="#tentang" class="mobile-link block px-4 py-3 rounded-lg text-slate-200 hover:bg-cyber-cyan/10 hover:text-cyber-cyan">02. Tentang Saya</a>
+            <a href="#keahlian" class="mobile-link block px-4 py-3 rounded-lg text-slate-200 hover:bg-cyber-cyan/10 hover:text-cyber-cyan">03. Keahlian Teknis</a>
+            <a href="#proyek" class="mobile-link block px-4 py-3 rounded-lg text-slate-200 hover:bg-cyber-cyan/10 hover:text-cyber-cyan">04. Proyek & Praktik</a>
+            <a href="#terminal" class="mobile-link block px-4 py-3 rounded-lg text-cyber-green hover:bg-cyber-green/10">05. Terminal CLI</a>
+            <a href="#kontak" class="mobile-link block px-4 py-3 rounded-lg bg-cyber-cyan/15 border border-cyber-cyan/40 text-cyber-cyan text-center font-semibold">06. Transmit Kontak</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10">
+
+        <!-- 1. HERO SECTION -->
+        <section id="beranda" class="min-h-screen flex items-center pt-24 pb-16 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Column: Identity & CTA -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyber-cyan/10 border border-cyber-cyan/40 text-cyber-cyan font-mono text-xs sm:text-sm tracking-wide">
+                        <i class="fa-solid fa-shield-halved animate-pulse"></i>
+                        <span>JURUSAN TEKNIK KOMPUTER &amp; JARINGAN (TKJ)</span>
+                    </div>
+
+                    <div class="space-y-2">
+                        <p class="font-mono text-cyber-green text-sm sm:text-base">&gt; init_profile --user="ibnu_jadid"</p>
+                        <h1 class="font-orbitron font-black text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-tight">
+                            <span class="glitch-text" data-text="MUHAMMAD IBNU JADID">MUHAMMAD IBNU JADID</span>
+                        </h1>
+                    </div>
+
+                    <!-- Typing Effect Role -->
+                    <div class="font-mono text-lg sm:text-xl md:text-2xl text-cyber-cyan min-h-[2.2rem] flex items-center">
+                        <span class="text-cyber-purple mr-2">$</span>
+                        <span id="typing-text" class="text-slate-100"></span>
+                        <span class="typing-cursor"></span>
+                    </div>
+
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+                        Membangun infrastruktur jaringan yang handal, mengelola server berbasis Linux, serta mempelajari pertahanan keamanan siber modern. Berkomitmen menghadirkan solusi konektivitas dan sistem IT yang stabil, aman, dan terukur.
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <a href="#proyek" class="px-6 py-3.5 rounded-xl bg-cyber-cyan text-cyber-bg font-orbitron font-bold text-sm tracking-wider hover:bg-white hover:shadow-[0_0_25px_rgba(0,240,255,0.6)] transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-diagram-project"></i>
+                            EKSPLORASI PROYEK
+                        </a>
+                        <a href="#terminal" class="px-6 py-3.5 rounded-xl bg-cyber-panel border border-cyber-green/60 text-cyber-green font-mono font-semibold text-sm hover:bg-cyber-green/15 hover:shadow-[0_0_20px_rgba(0,255,136,0.3)] transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-terminal"></i>
+                            AKSES TERMINAL
+                        </a>
+                    </div>
+
+                    <!-- Mini Telemetry Strip -->
+                    <div class="pt-4 grid grid-cols-3 gap-3 max-w-lg font-mono text-xs">
+                        <div class="p-3 rounded-xl bg-cyber-panel/80 border border-cyber-cyan/20">
+                            <span class="text-slate-400 block">UPTIME</span>
+                            <span class="text-cyber-green font-bold text-sm" id="hero-uptime">99.98%</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-cyber-panel/80 border border-cyber-cyan/20">
+                            <span class="text-slate-400 block">PROTOCOL</span>
+                            <span class="text-cyber-cyan font-bold text-sm">TCP/IPv4</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-cyber-panel/80 border border-cyber-cyan/20">
+                            <span class="text-slate-400 block">SECURITY</span>
+                            <span class="text-cyber-purple font-bold text-sm">FIREWALL ON</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Animated Cyber Radar & Network Topology HUD -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="cyber-card rounded-2xl p-5 sm:p-6 w-full max-w-md relative overflow-hidden">
+                        <!-- HUD Header -->
+                        <div class="flex items-center justify-between border-b border-cyber-cyan/20 pb-3 mb-4 font-mono text-xs">
+                            <span class="text-cyber-cyan flex items-center gap-2">
+                                <i class="fa-solid fa-satellite-dish"></i> TOPOLOGI RADAR // LIVE
+                            </span>
+                            <span class="text-cyber-green">LATENCY: 4ms</span>
+                        </div>
+
+                        <!-- Animated SVG Radar & Topology -->
+                        <div class="relative flex justify-center items-center">
+                            <svg viewBox="0 0 360 360" class="w-full max-w-[320px] h-auto">
+                                <defs>
+                                    <radialGradient id="radarGrad" cx="50%" cy="50%" r="50%">
+                                        <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.22" />
+                                        <stop offset="100%" stop-color="#00f0ff" stop-opacity="0" />
+                                    </radialGradient>
+                                    <linearGradient id="sweepGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#00f0ff" stop-opacity="0" />
+                                        <stop offset="100%" stop-color="#00f0ff" stop-opacity="0.45" />
+                                    </linearGradient>
+                                </defs>
+
+                                <!-- Radar Concentric Circles -->
+                                <circle cx="180" cy="180" r="155" fill="url(#radarGrad)" stroke="rgba(0,240,255,0.2)" stroke-width="1" />
+                                <circle cx="180" cy="180" r="110" fill="none" stroke="rgba(0,240,255,0.2)" stroke-dasharray="4 4" />
+                                <circle cx="180" cy="180" r="65" fill="none" stroke="rgba(0,240,255,0.25)" />
+                                <line x1="180" y1="20" x2="180" y2="340" stroke="rgba(0,240,255,0.12)" />
+                                <line x1="20" y1="180" x2="340" y2="180" stroke="rgba(0,240,255,0.12)" />
+
+                                <!-- Rotating Radar Sweep -->
+                                <g class="radar-sweep">
+                                    <path d="M180,180 L180,25 A155,155 0 0,1 290,70 Z" fill="url(#sweepGrad)" />
+                                    <line x1="180" y1="180" x2="180" y2="25" stroke="#00f0ff" stroke-width="2" />
+                                </g>
+
+                                <!-- Network Connections (Animated Data Flow) -->
+                                <line x1="180" y1="180" x2="85" y2="95" stroke="#00f0ff" stroke-width="1.5" class="packet-flow" />
+                                <line x1="180" y1="180" x2="275" y2="100" stroke="#00ff88" stroke-width="1.5" class="packet-flow" />
+                                <line x1="180" y1="180" x2="90" y2="265" stroke="#9d4edd" stroke-width="1.5" class="packet-flow" />
+                                <line x1="180" y1="180" x2="270" y2="255" stroke="#00f0ff" stroke-width="1.5" class="packet-flow" />
+
+                                <!-- Core Router Node (Center) -->
+                                <circle cx="180" cy="180" r="24" fill="#0a0f1c" stroke="#00f0ff" stroke-width="2.5" class="node-pulse" />
+                                <text x="180" y="177" text-anchor="middle" fill="#00f0ff" font-family="JetBrains Mono" font-size="9" font-weight="bold">CORE</text>
+                                <text x="180" y="189" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono" font-size="8">ROUTER</text>
+
+                                <!-- Node 1: MikroTik -->
+                                <circle cx="85" cy="95" r="18" fill="#0a0f1c" stroke="#00f0ff" stroke-width="2" />
+                                <text x="85" y="98" text-anchor="middle" fill="#e2e8f0" font-family="JetBrains Mono" font-size="8">GW-01</text>
+
+                                <!-- Node 2: Linux Server -->
+                                <circle cx="275" cy="100" r="18" fill="#0a0f1c" stroke="#00ff88" stroke-width="2" />
+                                <text x="275" y="103" text-anchor="middle" fill="#00ff88" font-family="JetBrains Mono" font-size="8">LINUX</text>
+
+                                <!-- Node 3: Firewall -->
+                                <circle cx="90" cy="265" r="18" fill="#0a0f1c" stroke="#9d4edd" stroke-width="2" />
+                                <text x="90" y="268" text-anchor="middle" fill="#d8b4fe" font-family="JetBrains Mono" font-size="8">FW-SEC</text>
+
+                                <!-- Node 4: VLAN Client -->
+                                <circle cx="270" cy="255" r="18" fill="#0a0f1c" stroke="#00f0ff" stroke-width="2" />
+                                <text x="270" y="258" text-anchor="middle" fill="#e2e8f0" font-family="JetBrains Mono" font-size="8">VLAN</text>
+                            </svg>
+                        </div>
+
+                        <!-- HUD Footer Telemetry -->
+                        <div class="mt-4 pt-3 border-t border-cyber-cyan/20 flex items-center justify-between font-mono text-[11px] text-slate-400">
+                            <span>NODES ACTIVE: <strong class="text-cyber-green">5/5</strong></span>
+                            <span>PACKET LOSS: <strong class="text-cyber-cyan">0.0%</strong></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. TENTANG SAYA -->
+        <section id="tentang" class="py-20 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="reveal text-center max-w-2xl mx-auto mb-14">
+                    <span class="font-mono text-cyber-cyan text-xs tracking-widest uppercase">// 01. PROFIL SISTEM</span>
+                    <h2 class="font-orbitron font-bold text-3xl sm:text-4xl text-white mt-2">Tentang Saya</h2>
+                    <div class="w-24 h-1 bg-gradient-to-r from-cyber-cyan via-cyber-green to-cyber-purple mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                    <!-- Bio Panel -->
+                    <div class="reveal lg:col-span-7 cyber-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-3 font-mono text-xs text-cyber-green">
+                                <span class="px-2.5 py-1 rounded bg-cyber-green/10 border border-cyber-green/30">IDENTITY_VERIFIED</span>
+                                <span>// TKJ ENTHUSIAST</span>
+                            </div>
+                            <h3 class="font-orbitron text-2xl font-bold text-white">
+                                Halo, saya <span class="text-cyber-cyan">Muhammad Ibnu Jadid</span>
+                            </h3>
+                            <p class="text-slate-300 leading-relaxed">
+                                Saya adalah seorang pegiat dan siswa jurusan <strong class="text-white">Teknik Komputer dan Jaringan (TKJ)</strong> yang memiliki ketertarikan mendalam pada dunia infrastruktur jaringan komputer, administrasi server Linux, troubleshooting hardware/software, serta dasar-dasar keamanan siber (Cybersecurity).
+                            </p>
+                            <p class="text-slate-300 leading-relaxed">
+                                Melalui berbagai praktik laboratorium dan simulasi nyata menggunakan <strong class="text-cyber-cyan">MikroTik RouterOS</strong>, <strong class="text-cyber-cyan">Cisco Packet Tracer</strong>, serta sistem operasi <strong class="text-cyber-green">Debian &amp; Ubuntu Server</strong>, saya terbiasa merancang topologi jaringan multi-VLAN, mengelola bandwidth, mengonfigurasi layanan DNS/Web/DHCP, hingga memonitor lalu lintas jaringan untuk mendeteksi anomali.
+                            </p>
+                        </div>
+
+                        <div class="mt-6 pt-5 border-t border-cyber-cyan/15 flex flex-wrap gap-2 font-mono text-xs">
+                            <span class="px-3 py-1.5 rounded-lg bg-cyber-cyan/10 text-cyber-cyan border border-cyber-cyan/25">#Networking</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-cyber-green/10 text-cyber-green border border-cyber-green/25">#LinuxServer</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-cyber-purple/15 text-purple-300 border border-cyber-purple/30">#CyberSecurity</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 border border-slate-700">#MikroTik</span>
+                        </div>
+                    </div>
+
+                    <!-- Cyber Stats Cards -->
+                    <div class="reveal lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+                        <div class="cyber-card rounded-2xl p-5 flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-cyber-cyan/10 border border-cyber-cyan/40 flex items-center justify-center text-cyber-cyan shrink-0">
+                                <i class="fa-solid fa-server text-xl"></i>
+                            </div>
+                            <div>
+                                <span class="font-mono text-xs text-slate-400 uppercase">Fokus Utama</span>
+                                <h4 class="font-orbitron font-bold text-white text-base">Networking &amp; Server</h4>
+                                <p class="text-xs text-slate-400 mt-0.5">Routing, Switching &amp; Layanan Jaringan</p>
+                            </div>
+                        </div>
+
+                        <div class="cyber-card rounded-2xl p-5 flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-cyber-purple/15 border border-cyber-purple/40 flex items-center justify-center text-purple-300 shrink-0">
+                                <i class="fa-solid fa-router text-xl"></i>
+                            </div>
+                            <div>
+                                <span class="font-mono text-xs text-slate-400 uppercase">Lab &amp; Simulasi</span>
+                                <h4 class="font-orbitron font-bold text-white text-base">MikroTik &amp; Cisco</h4>
+                                <p class="text-xs text-slate-400 mt-0.5">WinBox, RouterOS &amp; Packet Tracer</p>
+                            </div>
+                        </div>
+
+                        <div class="cyber-card rounded-2xl p-5 flex items-center gap-4 sm:col-span-2 lg:col-span-1">
+                            <div class="w-12 h-12 rounded-xl bg-cyber-green/10 border border-cyber-green/40 flex items-center justify-center text-cyber-green shrink-0">
+                                <i class="fa-brands fa-linux text-2xl"></i>
+                            </div>
+                            <div>
+                                <span class="font-mono text-xs text-slate-400 uppercase">OS Favorit</span>
+                                <h4 class="font-orbitron font-bold text-white text-base">Linux Debian / Ubuntu</h4>
+                                <p class="text-xs text-slate-400 mt-0.5">CLI Administration &amp; Automation</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. KEAHLIAN TEKNIS (SKILLS) -->
+        <section id="keahlian" class="py-20 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="reveal text-center max-w-2xl mx-auto mb-14">
+                    <span class="font-mono text-cyber-green text-xs tracking-widest uppercase">// 02. TELEMETRI KOMPETENSI</span>
+                    <h2 class="font-orbitron font-bold text-3xl sm:text-4xl text-white mt-2">Keahlian Teknis</h2>
+                    <div class="w-24 h-1 bg-gradient-to-r from-cyber-cyan via-cyber-green to-cyber-purple mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Kategori 1: Jaringan & Routing -->
+                    <div class="reveal cyber-card rounded-2xl p-6 space-y-5">
+                        <div class="flex items-center gap-3 pb-3 border-b border-cyber-cyan/20">
+                            <div class="w-10 h-10 rounded-lg bg-cyber-cyan/15 text-cyber-cyan flex items-center justify-center">
+                                <i class="fa-solid fa-globe text-lg"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-orbitron font-bold text-white text-lg">Jaringan &amp; Routing</h3>
+                                <span class="font-mono text-[11px] text-cyber-cyan">NET_LAYER_01</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4 font-mono text-xs">
+                            <div>
+                                <div class="flex justify-between mb-1.5">
+                                    <span class="text-slate-200">MikroTik RouterOS</span>
+                                    <span class="text-cyber-cyan">90%</span>
+                                </div>
+                                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="skill-fill h-full bg-gradient-to-r from-cyber-cyan to-blue-500 rounded-full" data-width="90%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1.5">
+                                    <span class="text-slate-200">Cisco Packet Tracer</span>
+                                    <span class="text-cyber-cyan">85%</span>
+                                </div>
+                                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="skill-fill h-full bg-gradient-to-r from-cyber-cyan to-blue-500 rounded-full" data-width="85%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1.5">
+                                    <span class="text-slate-200">VLAN &amp; Routing (OSPF/Static)</span>
+                                    <span class="text-cyber-cyan">86%</span>
+                                </div>
+                                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="skill-fill h-full bg-gradient-to-r from-cyber-cyan to-blue-500 rounded-full" data-width="86%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1.5">
+                                    <span class="text-slate-200">Manajemen Bandwidth &amp; Hotspot</span>
+                                    <span class="text-cyber-cyan">88%</span>
+                                </div>
+                                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="skill-fill h-full bg-gradient-to-r from-cyber-cyan to-blue-500 rounded-full" data-width="88%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kategori 2: Administrasi Server -->
+                    <div class="reveal cyber-card rounded-2xl p-6 space-y-5">
+                        <div class="flex items-center gap-3 pb-3 border-b border-cyber-green/20">
+                            <div class="w-10 h-10 rounded-lg bg-cyber-green/15 text-cyber-green flex items-center justify-center">
+                                <i class="fa-solid fa-terminal text-lg"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-orbitron font-bold text-white text-lg">Administrasi Server</h3>
+                                <span class="font-mono text-[11px] text-cyber-green">SYS_ADMIN_02</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4 font-mono text-xs">
+                            <div>
+                                <div class="flex justify-between mb-1.5">
+                                    <span class="text-slate-200">Linux Debian / Ubuntu Server</span>
+                                    <span class="text-cyber-green">88%</span>
+                                </div>
+                                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="skill-fill h-full bg-gradient-to-r from-cyber-green to-emerald-500 rounded-full" data-width="88%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1.5">
+                                    <span class="text-slate-200">DNS (Bind9) &amp; DHCP Server</span>
+                                    <span class="text-cyber-green">85%</span>
+                                </div>
+                                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="skill-fill h-full bg-gradient-to-r from-cyber-green to-emerald-500 rounded-full" data-width="85%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1.5">
+                                    <span class="text-slate-200">Web Server Nginx / Apache</span>
+                                    <span class="text-cyber-green">82%</span>
+                                </div>
+                                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="skill-fill h-full bg-gradient-to-r from-cyber-green to-emerald-500 rounded-full" data-width="82%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1.5">
+                                    <span class="text-slate-200">Virtualisasi VMware / Proxmox</span>
+                                    <span class="text-cyber-green">80%</span>
+                                </div>
+                                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="skill-fill h-full bg-gradient-to-r from-cyber-green to-emerald-500 rounded-full" data-width="80%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kategori 3: Hardware & Keamanan -->
+                    <div class="reveal cyber-card rounded-2xl p-6 space-y-5">
+                        <div class="flex items-center gap-3 pb-3 border-b border-cyber-purple/30">
+                            <div class="w-10 h-10 rounded-lg bg-cyber-purple/20 text-purple-300 flex items-center justify-center">
+                                <i class="fa-solid fa-shield-virus text-lg"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-orbitron font-bold text-white text-lg">Hardware &amp; Keamanan</h3>
+                                <span class="font-mono text-[11px] text-purple-300">SEC_HARD_03</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4 font-mono text-xs">
+                            <div>
+                                <div class="flex justify-between mb-1.5">
+                                    <span class="text-slate-200">Perakitan &amp; Troubleshooting PC</span>
+                                    <span class="text-purple-300">92%</span>
+                                </div>
+                                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="skill-fill h-full bg-gradient-to-r from-cyber-purple to-fuchsia-500 rounded-full" data-width="92%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1.5">
+                                    <span class="text-slate-200">Instalasi Kabel LAN &amp; Fiber Optic</span>
+                                    <span class="text-purple-300">86%</span>
+                                </div>
+                                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="skill-fill h-full bg-gradient-to-r from-cyber-purple to-fuchsia-500 rounded-full" data-width="86%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1.5">
+                                    <span class="text-slate-200">Firewall &amp; Keamanan Jaringan Dasar</span>
+                                    <span class="text-purple-300">80%</span>
+                                </div>
+                                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="skill-fill h-full bg-gradient-to-r from-cyber-purple to-fuchsia-500 rounded-full" data-width="80%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1.5">
+                                    <span class="text-slate-200">Wireshark / Monitoring Trafik</span>
+                                    <span class="text-purple-300">78%</span>
+                                </div>
+                                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="skill-fill h-full bg-gradient-to-r from-cyber-purple to-fuchsia-500 rounded-full" data-width="78%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. PROYEK & PRAKTIK TKJ -->
+        <section id="proyek" class="py-20 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="reveal text-center max-w-2xl mx-auto mb-10">
+                    <span class="font-mono text-cyber-cyan text-xs tracking-widest uppercase">// 03. ARSIP IMPLEMENTASI</span>
+                    <h2 class="font-orbitron font-bold text-3xl sm:text-4xl text-white mt-2">Proyek &amp; Praktik TKJ</h2>
+                    <div class="w-24 h-1 bg-gradient-to-r from-cyber-cyan via-cyber-green to-cyber-purple mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <!-- Category Filter Buttons -->
+                <div class="reveal flex flex-wrap justify-center gap-2 sm:gap-3 mb-10 font-mono text-xs sm:text-sm">
+                    <button class="filter-btn active px-4 py-2 rounded-xl border border-cyber-cyan bg-cyber-cyan text-cyber-bg font-bold transition-all" data-filter="all">Semua</button>
+                    <button class="filter-btn px-4 py-2 rounded-xl border border-cyber-cyan/30 text-slate-300 hover:border-cyber-cyan hover:text-cyber-cyan transition-all" data-filter="jaringan">Jaringan</button>
+                    <button class="filter-btn px-4 py-2 rounded-xl border border-cyber-cyan/30 text-slate-300 hover:border-cyber-cyan hover:text-cyber-cyan transition-all" data-filter="server">Server</button>
+                    <button class="filter-btn px-4 py-2 rounded-xl border border-cyber-cyan/30 text-slate-300 hover:border-cyber-cyan hover:text-cyber-cyan transition-all" data-filter="keamanan">Keamanan</button>
+                </div>
+
+                <!-- Projects Grid -->
+                <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Rendered dynamically via JS for clean modal integration -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. TERMINAL INTERAKTIF (CYBER CLI) -->
+        <section id="terminal" class="py-20 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-5xl mx-auto">
+                <div class="reveal text-center max-w-2xl mx-auto mb-10">
+                    <span class="font-mono text-cyber-green text-xs tracking-widest uppercase">// 04. INTERACTIVE SHELL</span>
+                    <h2 class="font-orbitron font-bold text-3xl sm:text-4xl text-white mt-2">Terminal Cyber CLI</h2>
+                    <p class="text-slate-400 text-sm mt-2">Ketik perintah atau klik tombol cepat di bawah untuk mengeksplorasi profil Muhammad Ibnu Jadid.</p>
+                </div>
+
+                <div class="reveal cyber-card rounded-2xl overflow-hidden border border-cyber-green/35 shadow-[0_0_30px_rgba(0,255,136,0.08)]">
+                    <!-- Terminal Top Bar -->
+                    <div class="bg-slate-900/95 px-4 py-3 border-b border-cyber-green/20 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
+                            <span class="w-3 h-3 rounded-full bg-yellow-400/80"></span>
+                            <span class="w-3 h-3 rounded-full bg-cyber-green/80"></span>
+                            <span class="ml-2 font-mono text-xs text-slate-400">root@ibnu-tkj:~ (bash)</span>
+                        </div>
+                        <span class="font-mono text-[11px] text-cyber-green">SSH ENCRYPTED</span>
+                    </div>
+
+                    <!-- Quick Command Buttons -->
+                    <div class="bg-cyber-panel/90 px-4 py-2.5 border-b border-slate-800 flex flex-wrap gap-2 font-mono text-xs">
+                        <span class="text-slate-500 self-center mr-1">Quick CMD:</span>
+                        <button onclick="runQuickCmd('help')" class="px-2.5 py-1 rounded bg-cyber-cyan/10 border border-cyber-cyan/30 text-cyber-cyan hover:bg-cyber-cyan hover:text-cyber-bg transition-colors">help</button>
+                        <button onclick="runQuickCmd('whoami')" class="px-2.5 py-1 rounded bg-cyber-cyan/10 border border-cyber-cyan/30 text-cyber-cyan hover:bg-cyber-cyan hover:text-cyber-bg transition-colors">whoami</button>
+                        <button onclick="runQuickCmd('skills')" class="px-2.5 py-1 rounded bg-cyber-cyan/10 border border-cyber-cyan/30 text-cyber-cyan hover:bg-cyber-cyan hover:text-cyber-bg transition-colors">skills</button>
+                        <button onclick="runQuickCmd('projects')" class="px-2.5 py-1 rounded bg-cyber-cyan/10 border border-cyber-cyan/30 text-cyber-cyan hover:bg-cyber-cyan hover:text-cyber-bg transition-colors">projects</button>
+                        <button onclick="runQuickCmd('neofetch')" class="px-2.5 py-1 rounded bg-cyber-green/10 border border-cyber-green/30 text-cyber-green hover:bg-cyber-green hover:text-cyber-bg transition-colors">neofetch</button>
+                        <button onclick="runQuickCmd('ping')" class="px-2.5 py-1 rounded bg-cyber-purple/15 border border-cyber-purple/40 text-purple-300 hover:bg-cyber-purple hover:text-white transition-colors">ping</button>
+                        <button onclick="runQuickCmd('clear')" class="px-2.5 py-1 rounded bg-slate-800 border border-slate-700 text-slate-300 hover:bg-slate-700 transition-colors">clear</button>
+                    </div>
+
+                    <!-- Terminal Output Window -->
+                    <div id="terminal-output" class="p-4 sm:p-5 h-80 overflow-y-auto font-mono text-xs sm:text-sm space-y-2 bg-[#04070f]">
+                        <div class="text-cyber-green">IBNU.SYS OS v2.6 [TKJ Cyber Edition]</div>
+                        <div class="text-slate-400">Ketik <span class="text-cyber-cyan">'help'</span> untuk melihat daftar perintah yang tersedia.</div>
+                    </div>
+
+                    <!-- Terminal Input Line -->
+                    <form id="terminal-form" class="bg-[#060a14] px-4 py-3 border-t border-cyber-green/20 flex items-center gap-2 font-mono text-xs sm:text-sm">
+                        <span class="text-cyber-green shrink-0">root@ibnu-tkj:~$</span>
+                        <input id="terminal-input" type="text" autocomplete="off" placeholder="Ketik perintah (misal: neofetch)..." class="w-full bg-transparent text-white focus:outline-none placeholder-slate-600">
+                        <button type="submit" class="px-3 py-1 rounded bg-cyber-green/20 text-cyber-green border border-cyber-green/40 hover:bg-cyber-green hover:text-cyber-bg transition-colors text-xs">RUN</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. KONTAK ("TRANSMIT DATA") -->
+        <section id="kontak" class="py-20 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="reveal text-center max-w-2xl mx-auto mb-14">
+                    <span class="font-mono text-cyber-purple text-xs tracking-widest uppercase">// 05. TRANSMIT DATA</span>
+                    <h2 class="font-orbitron font-bold text-3xl sm:text-4xl text-white mt-2">Hubungi Saya</h2>
+                    <div class="w-24 h-1 bg-gradient-to-r from-cyber-cyan via-cyber-green to-cyber-purple mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <!-- Contact Info & Socials -->
+                    <div class="reveal lg:col-span-5 space-y-5">
+                        <div class="cyber-card rounded-2xl p-6 space-y-5">
+                            <h3 class="font-orbitron font-bold text-xl text-white">Saluran Komunikasi</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                Tertarik untuk berdiskusi seputar jaringan komputer, kolaborasi proyek TKJ, atau peluang magang/kerja? Kirimkan transmisi pesan melalui formulir atau tautan di bawah ini.
+                            </p>
+
+                            <div class="space-y-3 font-mono text-xs sm:text-sm">
+                                <div class="p-3.5 rounded-xl bg-cyber-bg/70 border border-cyber-cyan/20 flex items-center justify-between gap-2">
+                                    <div class="flex items-center gap-3 overflow-hidden">
+                                        <i class="fa-solid fa-envelope text-cyber-cyan text-base"></i>
+                                        <span id="email-text" class="text-slate-200 truncate">ibnu.jadid.tkj@email.com</span>
+                                    </div>
+                                    <button onclick="copyEmail()" class="px-2.5 py-1 rounded bg-cyber-cyan/15 text-cyber-cyan hover:bg-cyber-cyan hover:text-cyber-bg transition-colors text-xs shrink-0" title="Salin Email">
+                                        <i class="fa-regular fa-copy"></i> Salin
+                                    </button>
+                                </div>
+                                <div id="copy-toast" class="hidden text-cyber-green text-xs font-mono">
+                                    <i class="fa-solid fa-check-circle"></i> Email berhasil disalin ke clipboard!
+                                </div>
+                            </div>
+
+                            <!-- Social Media Links -->
+                            <div class="pt-2">
+                                <span class="font-mono text-xs text-slate-400 block mb-3">NETWORK NODES // SOSIAL MEDIA</span>
+                                <div class="grid grid-cols-2 gap-3 font-mono text-xs">
+                                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-slate-900/90 border border-slate-700 hover:border-cyber-cyan hover:text-cyber-cyan transition-all flex items-center gap-2.5">
+                                        <i class="fa-brands fa-github text-lg"></i> GitHub
+                                    </a>
+                                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-slate-900/90 border border-slate-700 hover:border-cyber-cyan hover:text-cyber-cyan transition-all flex items-center gap-2.5">
+                                        <i class="fa-brands fa-linkedin text-lg"></i> LinkedIn
+                                    </a>
+                                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-slate-900/90 border border-slate-700 hover:border-cyber-purple hover:text-purple-300 transition-all flex items-center gap-2.5">
+                                        <i class="fa-brands fa-instagram text-lg"></i> Instagram
+                                    </a>
+                                    <a href="#terminal" class="p-3 rounded-xl bg-slate-900/90 border border-slate-700 hover:border-cyber-green hover:text-cyber-green transition-all flex items-center gap-2.5">
+                                        <i class="fa-solid fa-terminal text-lg"></i> Cyber CLI
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Transmit Data Form -->
+                    <div class="reveal lg:col-span-7 cyber-card rounded-2xl p-6 sm:p-8">
+                        <div class="flex items-center justify-between border-b border-cyber-cyan/20 pb-3 mb-6 font-mono text-xs">
+                            <span class="text-cyber-cyan">&gt; TRANSMIT_DATA_PACKET</span>
+                            <span class="text-cyber-green">PORT: 443 // TLS</span>
+                        </div>
+
+                        <form id="contact-form" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="sender-name" class="block font-mono text-xs text-slate-300 mb-1.5">NAMA PENGIRIM *</label>
+                                    <input id="sender-name" type="text" required placeholder="Nama lengkap Anda" class="w-full px-4 py-3 rounded-xl bg-cyber-bg/90 border border-cyber-cyan/25 text-white text-sm focus:outline-none focus:border-cyber-cyan transition-colors">
+                                </div>
+                                <div>
+                                    <label for="sender-email" class="block font-mono text-xs text-slate-300 mb-1.5">ALAMAT EMAIL *</label>
+                                    <input id="sender-email" type="email" required placeholder="nama@domain.com" class="w-full px-4 py-3 rounded-xl bg-cyber-bg/90 border border-cyber-cyan/25 text-white text-sm focus:outline-none focus:border-cyber-cyan transition-colors">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="sender-subject" class="block font-mono text-xs text-slate-300 mb-1.5">SUBJEK PAKET *</label>
+                                <input id="sender-subject" type="text" required placeholder="Contoh: Kolaborasi Proyek Jaringan / Magang TKJ" class="w-full px-4 py-3 rounded-xl bg-cyber-bg/90 border border-cyber-cyan/25 text-white text-sm focus:outline-none focus:border-cyber-cyan transition-colors">
+                            </div>
+                            <div>
+                                <label for="sender-message" class="block font-mono text-xs text-slate-300 mb-1.5">PAYLOAD PESAN *</label>
+                                <textarea id="sender-message" rows="4" required placeholder="Tulis pesan Anda di sini..." class="w-full px-4 py-3 rounded-xl bg-cyber-bg/90 border border-cyber-cyan/25 text-white text-sm focus:outline-none focus:border-cyber-cyan transition-colors resize-none"></textarea>
+                            </div>
+
+                            <!-- Form Status Notification -->
+                            <div id="form-status" class="hidden p-4 rounded-xl font-mono text-xs sm:text-sm"></div>
+
+                            <button type="submit" id="submit-btn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyber-cyan to-blue-500 text-cyber-bg font-orbitron font-bold text-sm tracking-wider hover:shadow-[0_0_25px_rgba(0,240,255,0.5)] transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>TRANSMIT DATA</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 border-t border-cyber-cyan/20 bg-cyber-bg/90 backdrop-blur-md py-8 px-4">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-slate-400">
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-cyber-green"></span>
+                <span>&copy; 2026 <strong class="text-white">Muhammad Ibnu Jadid</strong> — Teknik Komputer &amp; Jaringan (TKJ)</span>
+            </div>
+            <div class="text-cyber-cyan/80">
+                STATUS: SECURE // BUILT WITH CYBER HUD
+            </div>
+        </div>
+    </footer>
+
+    <!-- Project Detail Modal -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="cyber-card rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 border-cyber-cyan/50 shadow-[0_0_40px_rgba(0,240,255,0.2)]">
+            <div class="flex items-start justify-between gap-4 border-b border-cyber-cyan/20 pb-4 mb-5">
+                <div>
+                    <span id="modal-category" class="font-mono text-xs px-2.5 py-1 rounded bg-cyber-cyan/15 text-cyber-cyan uppercase"></span>
+                    <h3 id="modal-title" class="font-orbitron font-bold text-xl sm:text-2xl text-white mt-2"></h3>
+                </div>
+                <button onclick="closeProjectModal()" aria-label="Tutup Modal" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <div class="space-y-4 text-sm text-slate-300 leading-relaxed">
+                <p id="modal-desc"></p>
+
+                <div class="p-4 rounded-xl bg-cyber-bg/90 border border-cyber-green/25">
+                    <h4 class="font-mono text-xs text-cyber-green mb-2 uppercase">&gt; Poin Implementasi &amp; Konfigurasi:</h4>
+                    <ul id="modal-highlights" class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-slate-300"></ul>
+                </div>
+
+                <div>
+                    <h4 class="font-mono text-xs text-slate-400 mb-2 uppercase">Teknologi &amp; Perangkat:</h4>
+                    <div id="modal-tools" class="flex flex-wrap gap-2 font-mono text-xs"></div>
+                </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-cyber-cyan/20 flex justify-end">
+                <button onclick="closeProjectModal()" class="px-5 py-2.5 rounded-xl bg-cyber-cyan/15 border border-cyber-cyan/50 text-cyber-cyan hover:bg-cyber-cyan hover:text-cyber-bg font-mono text-xs font-bold transition-all">
+                    TUTUP_LOG
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        /* =========================================================
+           1. INTERACTIVE CYBER NETWORK PARTICLES CANVAS
+        ========================================================= */
+        const canvas = document.getElementById('cyber-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        const mouse = { x: null, y: null, radius: 140 };
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initParticles();
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+        });
+        window.addEventListener('mouseout', () => {
+            mouse.x = null;
+            mouse.y = null;
+        });
+
+        class CyberNode {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.vx = (Math.random() - 0.5) * 0.65;
+                this.vy = (Math.random() - 0.5) * 0.65;
+                this.size = Math.random() * 2 + 1.2;
+                const colors = ['#00f0ff', '#00ff88', '#9d4edd'];
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+
+                // Subtle interaction with mouse cursor
+                if (mouse.x !== null && mouse.y !== null) {
+                    const dx = mouse.x - this.x;
+                    const dy = mouse.y - this.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < mouse.radius && dist > 0) {
+                        const force = (mouse.radius - dist) / mouse.radius;
+                        this.x -= (dx / dist) * force * 1.2;
+                        this.y -= (dy / dist) * force * 1.2;
+                    }
+                }
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const count = Math.min(Math.floor((canvas.width * canvas.height) / 16000), 85);
+            for (let i = 0; i < count; i++) {
+                particles.push(new CyberNode());
+            }
+        }
+
+        function animateCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+
+                // Connect nearby nodes
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+
+                    if (dist < 130) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(0, 240, 255, ${(1 - dist / 130) * 0.22})`;
+                        ctx.lineWidth = 0.8;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+
+                // Connect node to mouse cursor
+                if (mouse.x !== null && mouse.y !== null) {
+                    const dx = particles[i].x - mouse.x;
+                    const dy = particles[i].y - mouse.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < mouse.radius) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(0, 255, 136, ${(1 - dist / mouse.radius) * 0.45})`;
+                        ctx.lineWidth = 1;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(mouse.x, mouse.y);
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            requestAnimationFrame(animateCanvas);
+        }
+
+        /* =========================================================
+           2. TYPING EFFECT IN HERO SECTION
+        ========================================================= */
+        const roles = [
+            "Siswa Teknik Komputer & Jaringan (TKJ)",
+            "Network & MikroTik Enthusiast",
+            "Linux Server Administrator",
+            "Cybersecurity Learner"
+        ];
+        const typingEl = document.getElementById('typing-text');
+        let roleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function typeEffect() {
+            const currentRole = roles[roleIndex];
+            if (isDeleting) {
+                typingEl.textContent = currentRole.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingEl.textContent = currentRole.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let speed = isDeleting ? 40 : 75;
+
+            if (!isDeleting && charIndex === currentRole.length) {
+                speed = 1800;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+                speed = 400;
+            }
+
+            setTimeout(typeEffect, speed);
+        }
+
+        /* =========================================================
+           3. MOBILE NAVBAR TOGGLE
+        ========================================================= */
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        /* =========================================================
+           4. SCROLL REVEAL & ANIMATED SKILL BARS (IntersectionObserver)
+        ========================================================= */
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    // Trigger skill bars inside this revealed element
+                    const bars = entry.target.querySelectorAll('.skill-fill');
+                    bars.forEach(bar => {
+                        bar.style.width = bar.getAttribute('data-width');
+                    });
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        /* =========================================================
+           5. PROJECTS DATA, FILTERING & MODAL
+        ========================================================= */
+        const projectsData = [
+            {
+                id: 1,
+                title: "Manajemen Bandwidth & Hotspot RT/RW Net dengan MikroTik",
+                category: "jaringan",
+                categoryLabel: "Jaringan",
+                icon: "fa-wifi",
+                accent: "cyber-cyan",
+                summary: "Implementasi gateway internet, login page hotspot voucher, dan pembagian bandwidth adil menggunakan Simple Queue & PCQ pada MikroTik RouterOS.",
+                highlights: [
+                    "Konfigurasi NAT Masquerade dan DHCP Server untuk klien lokal dan nirkabel.",
+                    "Pembuatan sistem Hotspot Login dengan manajemen user profile & limitasi kecepatan.",
+                    "Penerapan Queue Tree / PCQ agar trafik browsing, streaming, dan game tetap stabil.",
+                    "Blokir situs tidak diinginkan menggunakan Layer7 Protocol & Firewall Filter."
+                ],
+                tools: ["MikroTik RouterOS", "WinBox", "PCQ Queue", "Hotspot Server"]
+            },
+            {
+                id: 2,
+                title: "Implementasi Web, DNS, dan DHCP Server pada Debian Linux",
+                category: "server",
+                categoryLabel: "Server",
+                icon: "fa-server",
+                accent: "cyber-green",
+                summary: "Pembangunan server lokal terintegrasi berbasis Debian Linux yang menyediakan layanan domain lokal, distribusi IP otomatis, dan hosting web.",
+                highlights: [
+                    "Instalasi & konfigurasi Bind9 sebagai DNS Server lokal (Forward & Reverse Zone).",
+                    "Pengaturan ISC-DHCP-Server untuk alokasi IP dinamis pada segmen jaringan lab.",
+                    "Deploy Web Server menggunakan Nginx & Apache2 lengkap dengan Virtual Host.",
+                    "Pengamanan akses remote server menggunakan SSH Key dan perubahan port default."
+                ],
+                tools: ["Debian Linux", "Bind9 DNS", "Nginx / Apache", "ISC-DHCP", "SSH"]
+            },
+            {
+                id: 3,
+                title: "Perancangan Topologi Jaringan Enterprise Multi-VLAN (Cisco)",
+                category: "jaringan",
+                categoryLabel: "Jaringan",
+                icon: "fa-diagram-project",
+                accent: "cyber-cyan",
+                summary: "Simulasi arsitektur jaringan skala perusahaan dengan segmentasi departemen menggunakan VLAN, Trunking 802.1Q, dan Inter-VLAN Routing.",
+                highlights: [
+                    "Segmentasi jaringan menjadi VLAN Admin, Staff, Lab, dan Guest untuk efisiensi broadcast.",
+                    "Konfigurasi Router-on-a-Stick dan Layer 3 Switch untuk komunikasi antar-VLAN.",
+                    "Penerapan Dynamic Routing OSPF antar gedung agar jalur cadangan otomatis aktif.",
+                    "Verifikasi konektivitas menggunakan ping, traceroute, dan tabel routing."
+                ],
+                tools: ["Cisco Packet Tracer", "VLAN 802.1Q", "OSPF Routing", "Cisco IOS CLI"]
+            },
+            {
+                id: 4,
+                title: "Keamanan Jaringan Dasar, Firewall Filtering & Monitoring Trafik",
+                category: "keamanan",
+                categoryLabel: "Keamanan",
+                icon: "fa-shield-halved",
+                accent: "cyber-purple",
+                summary: "Penerapan aturan firewall untuk mencegah serangan dasar (port scanning & brute force) serta analisis paket jaringan real-time.",
+                highlights: [
+                    "Konfigurasi Firewall Input & Forward rules untuk memblokir port tidak terpakai.",
+                    "Deteksi dan pencegahan percobaan brute-force SSH/WinBox menggunakan address-list.",
+                    "Capture dan inspeksi paket data (TCP/HTTP/ICMP) menggunakan Wireshark.",
+                    "Monitoring log trafik dan penggunaan resource jaringan secara berkala."
+                ],
+                tools: ["Wireshark", "MikroTik Firewall", "UFW / Iptables", "Network Monitoring"]
+            }
+        ];
+
+        const projectsGrid = document.getElementById('projects-grid');
+
+        function renderProjects(filter = 'all') {
+            projectsGrid.innerHTML = '';
+            const filtered = filter === 'all' ? projectsData : projectsData.filter(p => p.category === filter);
+
+            filtered.forEach(project => {
+                const badgeClass = project.category === 'server'
+                    ? 'bg-cyber-green/15 text-cyber-green border-cyber-green/30'
+                    : project.category === 'keamanan'
+                        ? 'bg-cyber-purple/20 text-purple-300 border-cyber-purple/40'
+                        : 'bg-cyber-cyan/15 text-cyber-cyan border-cyber-cyan/30';
+
+                const card = document.createElement('div');
+                card.className = 'cyber-card rounded-2xl p-6 flex flex-col justify-between cursor-pointer group';
+                card.onclick = () => openProjectModal(project.id);
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="font-mono text-xs px-3 py-1 rounded-full border ${badgeClass}">
+                                ${project.categoryLabel}
+                            </span>
+                            <div class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-700 flex items-center justify-center text-cyber-cyan group-hover:scale-110 transition-transform">
+                                <i class="fa-solid ${project.icon}"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-orbitron font-bold text-lg sm:text-xl text-white group-hover:text-cyber-cyan transition-colors">
+                            ${project.title}
+                        </h3>
+                        <p class="text-slate-400 text-sm mt-3 leading-relaxed">
+                            ${project.summary}
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between">
+                        <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-slate-400">
+                            ${project.tools.slice(0, 3).map(t => `<span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700">${t}</span>`).join('')}
+                        </div>
+                        <span class="font-mono text-xs text-cyber-cyan flex items-center gap-1 shrink-0 ml-2 group-hover:translate-x-1 transition-transform">
+                            Detail <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </div>
+                `;
+                projectsGrid.appendChild(card);
+            });
+        }
+
+        // Filter button events
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('active', 'bg-cyber-cyan', 'text-cyber-bg', 'font-bold', 'border-cyber-cyan');
+                    b.classList.add('border-cyber-cyan/30', 'text-slate-300');
+                });
+                btn.classList.add('active', 'bg-cyber-cyan', 'text-cyber-bg', 'font-bold', 'border-cyber-cyan');
+                btn.classList.remove('border-cyber-cyan/30', 'text-slate-300');
+                renderProjects(btn.getAttribute('data-filter'));
+            });
+        });
+
+        // Modal Functions
+        const modal = document.getElementById('project-modal');
+        function openProjectModal(id) {
+            const p = projectsData.find(item => item.id === id);
+            if (!p) return;
+
+            document.getElementById('modal-category').textContent = `// KATEGORI: ${p.categoryLabel}`;
+            document.getElementById('modal-title').textContent = p.title;
+            document.getElementById('modal-desc').textContent = p.summary;
+
+            const highlightsEl = document.getElementById('modal-highlights');
+            highlightsEl.innerHTML = p.highlights.map(h => `<li>${h}</li>`).join('');
+
+            const toolsEl = document.getElementById('modal-tools');
+            toolsEl.innerHTML = p.tools.map(t => `<span class="px-3 py-1 rounded-lg bg-cyber-cyan/10 border border-cyber-cyan/30 text-cyber-cyan">${t}</span>`).join('');
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProjectModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeProjectModal();
+        });
+
+        /* =========================================================
+           6. INTERACTIVE CYBER CLI TERMINAL
+        ========================================================= */
+        const terminalOutput = document.getElementById('terminal-output');
+        const terminalForm = document.getElementById('terminal-form');
+        const terminalInput = document.getElementById('terminal-input');
+
+        function appendTerminalLine(html, className = 'text-slate-300') {
+            const div = document.createElement('div');
+            div.className = className;
+            div.innerHTML = html;
+            terminalOutput.appendChild(div);
+            terminalOutput.scrollTop = terminalOutput.scrollHeight;
+        }
+
+        function executeCommand(rawCmd) {
+            const cmd = rawCmd.trim().toLowerCase();
+            if (!cmd) return;
+
+            appendTerminalLine(`<span class="text-cyber-green">root@ibnu-tkj:~$</span> <span class="text-white">${cmd}</span>`);
+
+            switch (cmd) {
+                case 'help':
+                    appendTerminalLine(`
+                        <div class="pl-2 space-y-1 text-slate-300">
+                            <div><span class="text-cyber-cyan">whoami</span>   - Menampilkan identitas Muhammad Ibnu Jadid</div>
+                            <div><span class="text-cyber-cyan">skills</span>   - Daftar kompetensi teknis TKJ</div>
+                            <div><span class="text-cyber-cyan">projects</span> - Ringkasan proyek & praktik jaringan/server</div>
+                            <div><span class="text-cyber-cyan">neofetch</span> - Info sistem profil bergaya Linux CLI</div>
+                            <div><span class="text-cyber-cyan">ping</span>     - Simulasi uji konektivitas ke node TKJ</div>
+                            <div><span class="text-cyber-cyan">clear</span>    - Bersihkan layar terminal</div>
+                        </div>
+                    `);
+                    break;
+
+                case 'whoami':
+                    appendTerminalLine(`
+                        <div class="pl-2 text-slate-200">
+                            Nama    : <span class="text-cyber-cyan font-bold">Muhammad Ibnu Jadid</span><br>
+                            Jurusan : Teknik Komputer dan Jaringan (TKJ)<br>
+                            Fokus   : Networking, MikroTik, Linux Server &amp; Cybersecurity<br>
+                            Status  : <span class="text-cyber-green">ONLINE // Siap Berkolaborasi</span>
+                        </div>
+                    `);
+                    break;
+
+                case 'skills':
+                    appendTerminalLine(`
+                        <div class="pl-2 text-slate-300">
+                            <span class="text-cyber-cyan">[Jaringan]</span> MikroTik RouterOS, Cisco Packet Tracer, VLAN, Routing, Hotspot<br>
+                            <span class="text-cyber-green">[Server]</span>   Debian/Ubuntu Linux, DNS Bind9, DHCP, Nginx/Apache, Proxmox<br>
+                            <span class="text-purple-300">[Security]</span> Firewall Filtering, Wireshark, Perakitan PC, LAN &amp; Fiber Optic
+                        </div>
+                    `);
+                    break;
+
+                case 'projects':
+                    appendTerminalLine(`
+                        <div class="pl-2 space-y-1 text-slate-300">
+                            <div>1. Manajemen Bandwidth &amp; Hotspot RT/RW Net (MikroTik)</div>
+                            <div>2. Web, DNS &amp; DHCP Server pada Debian Linux</div>
+                            <div>3. Topologi Jaringan Enterprise Multi-VLAN (Cisco)</div>
+                            <div>4. Firewall Filtering &amp; Monitoring Trafik (Wireshark)</div>
+                        </div>
+                    `);
+                    break;
+
+                case 'neofetch':
+                    appendTerminalLine(`
+<pre class="text-cyber-cyan text-[11px] sm:text-xs leading-tight overflow-x-auto">
+   ___ ____  _   _ _   _    root@ibnu-tkj
+  |_ _| __ )| \\ | | | | |   --------------------------
+   | ||  _ \\|  \\| | | | |   OS      : Debian / Kali Lab
+   | || |_) | |\\  | |_| |   Jurusan : TKJ (Networking)
+  |___|____/|_| \\_|\\___/    Router  : MikroTik &amp; Cisco
+                            Shell   : bash 5.2-cyber
+                            Uptime  : 99.98% Online
+</pre>
+                    `);
+                    break;
+
+                case 'ping':
+                    appendTerminalLine(`<span class="text-slate-400">PING ibnu-tkj.node (192.168.10.1): 56 data bytes</span>`);
+                    setTimeout(() => appendTerminalLine(`64 bytes from 192.168.10.1: icmp_seq=1 ttl=64 time=<span class="text-cyber-green">3.2 ms</span>`), 250);
+                    setTimeout(() => appendTerminalLine(`64 bytes from 192.168.10.1: icmp_seq=2 ttl=64 time=<span class="text-cyber-green">2.8 ms</span>`), 550);
+                    setTimeout(() => appendTerminalLine(`64 bytes from 192.168.10.1: icmp_seq=3 ttl=64 time=<span class="text-cyber-green">3.1 ms</span>`), 850);
+                    setTimeout(() => appendTerminalLine(`<span class="text-cyber-cyan">--- 3 packets transmitted, 3 received, 0% packet loss ---</span>`), 1100);
+                    break;
+
+                case 'clear':
+                    terminalOutput.innerHTML = `<div class="text-cyber-green">Terminal dibersihkan. Ketik 'help' untuk daftar perintah.</div>`;
+                    break;
+
+                default:
+                    appendTerminalLine(`<span class="text-red-400">bash: ${cmd}: command not found.</span> Ketik <span class="text-cyber-cyan">'help'</span> untuk bantuan.`);
+            }
+        }
+
+        terminalForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            executeCommand(terminalInput.value);
+            terminalInput.value = '';
+        });
+
+        function runQuickCmd(cmd) {
+            executeCommand(cmd);
+            terminalInput.focus();
+        }
+
+        /* =========================================================
+           7. CONTACT FORM & COPY EMAIL (NO alert())
+        ========================================================= */
+        const contactForm = document.getElementById('contact-form');
+        const formStatus = document.getElementById('form-status');
+        const submitBtn = document.getElementById('submit-btn');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('sender-name').value.trim();
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>MENGIRIM PAKET DATA...</span>`;
+
+            setTimeout(() => {
+                formStatus.className = 'p-4 rounded-xl font-mono text-xs sm:text-sm bg-cyber-green/15 border border-cyber-green/40 text-cyber-green';
+                formStatus.innerHTML = `<i class="fa-solid fa-circle-check mr-1.5"></i> TRANSMISI SUKSES! Terima kasih <strong>${name}</strong>, pesan Anda telah diterima oleh node Muhammad Ibnu Jadid.`;
+                formStatus.classList.remove('hidden');
+
+                contactForm.reset();
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> <span>TRANSMIT DATA</span>`;
+            }, 900);
+        });
+
+        function copyEmail() {
+            const emailText = document.getElementById('email-text').textContent;
+            const tempInput = document.createElement('input');
+            tempInput.value = emailText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const toast = document.getElementById('copy-toast');
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 2500);
+        }
+
+        /* =========================================================
+           8. INITIALIZE ON WINDOW LOAD
+        ========================================================= */
+        window.onload = function () {
+            resizeCanvas();
+            animateCanvas();
+            typeEffect();
+            renderProjects('all');
+        };
+    </script>
+</body>
+</html>
