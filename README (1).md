@@ -1,6 +1,6 @@
 <div align="center">
 
-[![MUHAMMAD IBNU JADID — Network Security Student · TKJ · SMK Nurul Jadid](README.svg)](README.svg)
+
 
 <a href="https://git.io/typing-svg">
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3200&pause=1000&color=00FF9C&center=true&vCenter=true&width=640&height=50&lines=%F0%9F%9B%A1%EF%B8%8F+Halo%2C+saya+Muhammad+Ibnu+Jadid%21;%F0%9F%94%90+Mempelajari+Keamanan+Jaringan;%F0%9F%93%A1+Firewall+%7C+VPN+%7C+IDS+%7C+Hardening;%F0%9F%8C%90+Always+Learning%2C+Always+Defending" alt="Typing SVG" />
@@ -39,22 +39,8 @@ Halo! Saya **Muhammad Ibnu Jadid**, pelajar **Teknik Komputer dan Jaringan** di 
 </td>
   </tr>
 </table>
-
----
-
-## 🧰 Toolkit Keamanan
-
-```mermaid
 graph LR
-    A[🌐 Internet] --> B[🔥 Firewall]
-    B --> C{{Router}}
-    C --> D[Switch]
-    D --> E[VLAN 10 Admin]
-    D --> F[VLAN 20 Client]
-    D --> G[VLAN 30 Server / DMZ]
-    C -.-> H[🕵️ IDS / Wireshark]
-    C -.-> I[🔐 VPN]
-```
+  
 
 | 🔥 Perimeter & Network | 🔍 Monitoring & Analisis | 🖥️ Sistem & Hardening |
 | :--------------------- | :----------------------- | :-------------------- |
@@ -79,27 +65,11 @@ graph LR
 
 ---
 
-## 📊 Log Monitoring GitHub
-
-<div align="center">
-
-<img height="170" src="https://github-readme-stats.vercel.app/api?username=muhammadibnujadid076-spec&show_icons=true&hide_border=true&bg_color=0A0F14&title_color=00FF9C&icon_color=00E5FF&text_color=E6F1F7&ring_color=00E5FF" alt="GitHub Stats" />
-<img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=muhammadibnujadid076-spec&layout=compact&hide_border=true&bg_color=0A0F14&title_color=00FF9C&text_color=E6F1F7&langs_count=6" alt="Top Languages" />
-
-<img src="https://streak-stats.demolab.com?user=muhammadibnujadid076-spec&theme=dark&hide_border=true&background=0A0F14&ring=00E5FF&fire=00FF9C&currStreakLabel=00FF9C&currStreakNum=FFFFFF&sideLabels=6B8394&sideNums=FFFFFF&dates=6B8394" alt="GitHub Streak" />
 
 </div>
 
 ---
 
-## 🔬 Proyek Lab
-
-<!-- GANTI NAMA_REPO_1 dan NAMA_REPO_2 dengan nama repositori kamu yang sebenarnya -->
-
-<div align="center">
-
-<a href="https://github.com/muhammadibnujadid076-spec/NAMA_REPO_1"><img src="https://github-readme-stats.vercel.app/api/pin/?username=muhammadibnujadid076-spec&repo=NAMA_REPO_1&hide_border=true&bg_color=0A0F14&title_color=00FF9C&icon_color=00E5FF&text_color=E6F1F7" alt="Project 1"/></a>
-<a href="https://github.com/muhammadibnujadid076-spec/NAMA_REPO_2"><img src="https://github-readme-stats.vercel.app/api/pin/?username=muhammadibnujadid076-spec&repo=NAMA_REPO_2&hide_border=true&bg_color=0A0F14&title_color=00FF9C&icon_color=00E5FF&text_color=E6F1F7" alt="Project 2"/></a>
 
 </div>
 
