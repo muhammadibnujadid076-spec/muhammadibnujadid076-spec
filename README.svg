@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" viewBox="0 0 900 470" role="img" aria-label="Muhammad Ibnu Jadid - Network Security Student, SMK Nurul Jadid, Teknik Komputer dan Jaringan" xmlns:c2pa="http://c2pa.org/manifest">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#060A0F"/>
+      <stop offset="0.6" stop-color="#0B1722"/>
+      <stop offset="1" stop-color="#06222B"/>
+    </linearGradient>
+    <linearGradient id="txt" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00FF9C"/>
+      <stop offset="1" stop-color="#00E5FF"/>
+    </linearGradient>
+    <linearGradient id="scan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#00FF9C" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#00FF9C" stop-opacity="0.15"/>
+      <stop offset="1" stop-color="#00FF9C" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M30 0H0V30" fill="none" stroke="#00E5FF" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+    <style>
+      .m { font-family: 'Fira Code','JetBrains Mono',Consolas,monospace; }
+      .flow { stroke-dasharray: 6 6; animation: dash 1.2s linear infinite; }
+      @keyframes dash { to { stroke-dashoffset: -12; } }
+      .blink { animation: blink 1s steps(2,start) infinite; }
+      @keyframes blink { to { visibility: hidden; } }
+      .lbl { font-size: 12px; fill: #E6F1F7; text-anchor: middle; }
+      .sub { font-size: 10px; fill: #6B8394; text-anchor: middle; }
+      .node { fill: #0B1722; stroke: #00E5FF; stroke-width: 2; }
+      .core { fill: #0B1722; stroke: #00FF9C; stroke-width: 2.5; }
+      .chip { fill: #0E1A26; stroke: #00E5FF; stroke-opacity: 0.5; }
+      .chipt { font-size: 12px; fill: #C7D6E0; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <rect width="900" height="470" rx="14" fill="url(#bg)"/>
+  <rect width="900" height="470" rx="14" fill="url(#grid)"/>
+  <rect x="0" y="-40" width="900" height="40" fill="url(#scan)">
+    <animate attributeName="y" values="-40;470" dur="6s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- ============ HEADER ============ -->
+  <g transform="translate(78 78)">
+    <path d="M0 -42 L34 -27 V8 C34 28 17 42 0 50 C-17 42 -34 28 -34 8 V-27 Z" fill="#0B1722" stroke="#00FF9C" stroke-width="3">
+      <animate attributeName="stroke-opacity" values="1;0.4;1" dur="3s" repeatCount="indefinite"/>
+    </path>
+    <rect x="-11" y="-6" width="22" height="18" rx="3" fill="none" stroke="#00E5FF" stroke-width="2.5"/>
+    <path d="M-6 -6 V-14 A6 6 0 0 1 6 -14 V-6" fill="none" stroke="#00E5FF" stroke-width="2.5"/>
+    <circle cx="0" cy="3" r="2.5" fill="#00FF9C"/>
+  </g>
+  <text class="m" x="140" y="52" font-size="13" fill="#00FF9C">root@ibnu:~# ./secure --network</text>
+  <text class="m" x="140" y="92" font-size="36" font-weight="700" fill="url(#txt)">MUHAMMAD IBNU JADID</text>
+  <text class="m" x="140" y="120" font-size="15" fill="#C7D6E0">Network Security Student · Teknik Komputer &amp; Jaringan</text>
+  <text class="m" x="140" y="142" font-size="12" fill="#6B8394">SMK Nurul Jadid  |  Defend · Detect · Respond</text>
+
+  <!-- status pills (top right) -->
+  <g class="m" font-size="11">
+    <rect x="690" y="34" width="180" height="26" rx="13" class="chip"/>
+    <circle cx="708" cy="47" r="4" fill="#27C93F"><animate attributeName="opacity" values="1;0.3;1" dur="1.6s" repeatCount="indefinite"/></circle>
+    <text x="722" y="51" fill="#C7D6E0">STATUS: MONITORING</text>
+    <rect x="690" y="68" width="180" height="26" rx="13" class="chip"/>
+    <circle cx="708" cy="81" r="4" fill="#00E5FF"/>
+    <text x="722" y="85" fill="#C7D6E0">OPEN FOR COLLAB</text>
+  </g>
+
+  <!-- ============ TERMINAL ============ -->
+  <g>
+    <rect x="30" y="170" width="420" height="190" rx="10" fill="#070C12" stroke="#00E5FF" stroke-opacity="0.35"/>
+    <path d="M30 180 a10 10 0 0 1 10 -10 H440 a10 10 0 0 1 10 10 V196 H30 Z" fill="#0E1A26"/>
+    <circle cx="48" cy="183" r="4.5" fill="#FF5F56"/><circle cx="66" cy="183" r="4.5" fill="#FFBD2E"/><circle cx="84" cy="183" r="4.5" fill="#27C93F"/>
+    <text class="m" x="240" y="187" font-size="11" fill="#6B8394" text-anchor="middle">ibnu@soc-01: ~/briefing</text>
+    <g class="m" font-size="13">
+      <text x="46" y="220" fill="#00FF9C">$ cat identity.conf</text>
+      <text x="46" y="244" fill="#C7D6E0">nama     = <tspan fill="#00E5FF">Muhammad Ibnu Jadid</tspan></text>
+      <text x="46" y="264" fill="#C7D6E0">sekolah  = <tspan fill="#00E5FF">SMK Nurul Jadid</tspan></text>
+      <text x="46" y="284" fill="#C7D6E0">jurusan  = <tspan fill="#00E5FF">Teknik Komputer &amp; Jaringan</tspan></text>
+      <text x="46" y="304" fill="#C7D6E0">fokus    = <tspan fill="#00E5FF">Network Security</tspan></text>
+      <text x="46" y="336" fill="#00FF9C">$ systemctl status learning</text>
+      <text x="46" y="354" fill="#C7D6E0"><tspan fill="#27C93F">●</tspan> learning.service - <tspan fill="#00E5FF">active (running)</tspan></text>
+    </g>
+  </g>
+
+  <!-- ============ FOCUS CHIPS ============ -->
+  <g>
+    <rect x="470" y="170" width="400" height="190" rx="10" fill="#070C12" stroke="#00FF9C" stroke-opacity="0.35"/>
+    <text class="m" x="490" y="196" font-size="13" fill="#00FF9C">## AREA FOKUS</text>
+    <g class="m">
+      <rect x="490" y="212" width="110" height="30" rx="15" class="chip"/><text x="545" y="231" class="chipt">Firewall</text>
+      <rect x="610" y="212" width="80" height="30" rx="15" class="chip"/><text x="650" y="231" class="chipt">NAT</text>
+      <rect x="700" y="212" width="80" height="30" rx="15" class="chip"/><text x="740" y="231" class="chipt">ACL</text>
+
+      <rect x="490" y="252" width="80" height="30" rx="15" class="chip"/><text x="530" y="271" class="chipt">VLAN</text>
+      <rect x="580" y="252" width="80" height="30" rx="15" class="chip"/><text x="620" y="271" class="chipt">VPN</text>
+      <rect x="670" y="252" width="110" height="30" rx="15" class="chip"/><text x="725" y="271" class="chipt">IDS / IPS</text>
+
+      <rect x="490" y="292" width="120" height="30" rx="15" class="chip"/><text x="550" y="311" class="chipt">Hardening</text>
+      <rect x="620" y="292" width="120" height="30" rx="15" class="chip"/><text x="680" y="311" class="chipt">Wireshark</text>
+      <rect x="750" y="292" width="100" height="30" rx="15" class="chip"/><text x="800" y="311" class="chipt">MikroTik</text>
+    </g>
+    <text class="m" x="490" y="346" font-size="11" fill="#6B8394">* uji coba hanya di lab milik sendiri / dengan izin</text>
+  </g>
+
+  <!-- ============ TOPOLOGY STRIP ============ -->
+  <g>
+    <g stroke="#00E5FF" stroke-opacity="0.7" stroke-width="2" fill="none" class="flow">
+      <path d="M95 415 H215"/><path d="M265 415 H385"/><path d="M435 415 H555"/><path d="M605 415 H725"/>
+    </g>
+    <circle r="4" fill="#00FF9C">
+      <animateMotion dur="4s" repeatCount="indefinite" path="M95 415 H215 M265 415 H385 M435 415 H555 M605 415 H725"/>
+    </circle>
+
+    <g class="m">
+      <circle cx="70" cy="415" r="22" class="node"/><ellipse cx="70" cy="415" rx="8" ry="22" fill="none" stroke="#00E5FF" stroke-opacity="0.6"/><path d="M48 415 H92" stroke="#00E5FF" stroke-opacity="0.6"/>
+      <text x="70" y="455" class="sub">Internet</text>
+
+      <rect x="215" y="393" width="50" height="44" rx="6" class="core"/><path d="M215 408 H265 M215 422 H265 M240 393 V408 M228 408 V422 M252 422 V437" stroke="#00FF9C" stroke-opacity="0.7"/>
+      <text x="240" y="455" class="sub">Firewall</text>
+
+      <rect x="385" y="393" width="50" height="44" rx="6" class="node"/><circle cx="410" cy="415" r="10" fill="none" stroke="#00E5FF"/><path d="M410 402 V428 M397 415 H423" stroke="#00E5FF"/>
+      <text x="410" y="455" class="sub">Router</text>
+
+      <rect x="555" y="397" width="50" height="36" rx="6" class="node"/>
+      <g fill="#00E5FF"><rect x="562" y="404" width="6" height="6"/><rect x="573" y="404" width="6" height="6"/><rect x="584" y="404" width="6" height="6"/><rect x="595" y="404" width="6" height="6"/><rect x="562" y="418" width="6" height="6"/><rect x="573" y="418" width="6" height="6"/><rect x="584" y="418" width="6" height="6"/><rect x="595" y="418" width="6" height="6"/></g>
+      <text x="580" y="455" class="sub">Switch · VLAN</text>
+
+      <rect x="725" y="393" width="50" height="44" rx="6" class="core"/>
+      <path d="M735 403 H765 M735 415 H765 M735 427 H765" stroke="#00FF9C" stroke-opacity="0.8"/>
+      <circle cx="759" cy="403" r="1.8" fill="#00FF9C"/><circle cx="759" cy="415" r="1.8" fill="#00FF9C"/><circle cx="759" cy="427" r="1.8" fill="#00FF9C"/>
+      <text x="750" y="455" class="sub">Server · DMZ</text>
+    </g>
+    <text class="m blink" x="860" y="420" font-size="16" fill="#00FF9C">█</text>
+  </g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTozNTBkNTkwMi00ZGZlLTRmZmMtODU4MC0zOTczNzZjZGE4NmYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaPVrT0gdvPmdZH0lQi8SylcAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDoyN2FkMWE0OC00NzUwLTQ5OGYtODZkNi03Yzk4YzYxN2UyNGRscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoPN+Ux0ggE7HXSWht9/sQUAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg9o335a9BgafCkYo3xVOrFTd36mn3qJ7QgCv3H9dMBVOkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaJaq8IcBO66t+tVrG2KCCLkAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYICMr9boz6oPxICRQ4e9vXzNrGSTqZzx1DeSSQT4dY4MeZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSJ+Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjM1MGQ1OTAyLTRkZmUtNGZmYy04NTgwLTM5NzM3NmNkYTg2Zi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmZmMzM2NmUxLWVkOWEtNGNkZS1hMGM5LWQ1MWE5MzgwNzBlNnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCD2jfflr0GBp8KRijfFU6sVN3fqafeontCAK/cf10wFU6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg4sH8QQfz6a7/hN6Y4FKnlWD8ddLbSJuhuaRuuCj2LkyiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggwW760+Td1EliqJSCGt32NoX6bEZC0fBhb2oRx+tRzO90Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQKixlg+u3f3trqwWo2VWTMfZdD9BlmqxLEAZlcqOR93ztiM+AOI9a6kkJSQR3/zUaLqcFl2i9n2l/sCP4yKScvo=</c2pa:manifest></metadata></svg>
