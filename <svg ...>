@@ -1,0 +1,127 @@
+<svg width="1000" height="260" viewBox="0 0 1000 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .bg-grid {
+      stroke: #00FF9C;
+      stroke-opacity: 0.08;
+      stroke-width: 1;
+    }
+    .title {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      font-weight: 800;
+      font-size: 38px;
+      fill: #FFFFFF;
+      letter-spacing: 1.5px;
+    }
+    .subtitle {
+      font-family: 'Courier New', Courier, monospace;
+      font-weight: 600;
+      font-size: 16px;
+      fill: #00FF9C;
+      letter-spacing: 1.2px;
+    }
+    .tag {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 12px;
+      fill: #8B949E;
+    }
+    .pulse {
+      animation: pulseAnim 2.5s infinite ease-in-out;
+    }
+    .scanline {
+      animation: scanAnim 4s infinite linear;
+    }
+    .blink {
+      animation: blinkAnim 1s infinite step-end;
+    }
+    @keyframes pulseAnim {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 1; }
+    }
+    @keyframes scanAnim {
+      0% { transform: translateY(0px); opacity: 0; }
+      15% { opacity: 0.6; }
+      85% { opacity: 0.6; }
+      100% { transform: translateY(260px); opacity: 0; }
+    }
+    @keyframes blinkAnim {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+  </style>
+
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1000" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#090D16" />
+      <stop offset="50%" stop-color="#0D1117" />
+      <stop offset="100%" stop-color="#0A192F" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="1000" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00FF9C" />
+      <stop offset="50%" stop-color="#00E5FF" />
+      <stop offset="100%" stop-color="#00FF9C" stop-opacity="0" />
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00FF9C" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#00FF9C" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="roundedBox">
+      <rect width="1000" height="260" rx="14" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#roundedBox)">
+    <!-- Background -->
+    <rect width="1000" height="260" fill="url(#bgGrad)" />
+
+    <!-- Subtle Cyber Grid -->
+    <path class="bg-grid" d="M0 40 H1000 M0 80 H1000 M0 120 H1000 M0 160 H1000 M0 200 H1000 M0 240 H1000" />
+    <path class="bg-grid" d="M80 0 V260 M160 0 V260 M240 0 V260 M320 0 V260 M400 0 V260 M480 0 V260 M560 0 V260 M640 0 V260 M720 0 V260 M800 0 V260 M880 0 V260 M960 0 V260" />
+
+    <!-- Glow Accent -->
+    <circle cx="830" cy="130" r="180" fill="url(#glow)" />
+
+    <!-- Animated Scanline -->
+    <rect class="scanline" x="0" y="0" width="1000" height="2" fill="url(#accentGrad)" />
+
+    <!-- Decorative Network Nodes (Right Side) -->
+    <g stroke="#00E5FF" stroke-opacity="0.35" stroke-width="1.5">
+      <line x1="765" y1="80" x2="845" y2="120" />
+      <line x1="845" y1="120" x2="915" y2="70" />
+      <line x1="845" y1="120" x2="895" y2="185" />
+      <line x1="845" y1="120" x2="775" y2="190" />
+      <line x1="765" y1="80" x2="775" y2="190" />
+    </g>
+    <g class="pulse">
+      <circle cx="765" cy="80" r="5" fill="#00FF9C" />
+      <circle cx="845" cy="120" r="8" fill="#00E5FF" />
+      <circle cx="915" cy="70" r="4" fill="#00FF9C" />
+      <circle cx="895" cy="185" r="5" fill="#00FF9C" />
+      <circle cx="775" cy="190" r="4" fill="#00E5FF" />
+    </g>
+
+    <!-- Shield Icon Outline -->
+    <path d="M845 96 L865 104 V122 C865 135 856 146 845 150 C834 146 825 135 825 122 V104 L845 96 Z" stroke="#00FF9C" stroke-width="2" fill="#0D1117" fill-opacity="0.85" />
+    <path d="M838 122 L843 127 L853 116" stroke="#00FF9C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- Top Terminal Bar -->
+    <circle cx="34" cy="28" r="5" fill="#FF5F56" />
+    <circle cx="52" cy="28" r="5" fill="#FFBD2E" />
+    <circle cx="70" cy="28" r="5" fill="#27C93F" />
+    <text x="92" y="32" class="tag">root@tkj-netsec:~# ./whoami.sh</text>
+
+    <!-- Main Typography -->
+    <text x="48" y="116" class="title">MUHAMMAD IBNU JADID</text>
+    <text x="48" y="154" class="subtitle">&gt; TKJ // NETWORK SECURITY &amp; SYSADMIN<tspan class="blink">_</tspan></text>
+
+    <!-- Status Pills -->
+    <rect x="48" y="182" width="168" height="28" rx="6" fill="#00FF9C" fill-opacity="0.12" stroke="#00FF9C" stroke-opacity="0.5" />
+    <circle cx="64" cy="196" r="4" fill="#00FF9C" />
+    <text x="76" y="200" font-family="Courier New, monospace" font-size="12" fill="#00FF9C" font-weight="bold">NETWORK: SECURE</text>
+
+    <rect x="228" y="182" width="172" height="28" rx="6" fill="#00E5FF" fill-opacity="0.1" stroke="#00E5FF" stroke-opacity="0.4" />
+    <text x="244" y="200" font-family="Courier New, monospace" font-size="12" fill="#00E5FF">LAB TKJ: ONLINE</text>
+
+    <!-- Border Frame -->
+    <rect x="1" y="1" width="998" height="258" rx="13" stroke="#00FF9C" stroke-opacity="0.3" stroke-width="1.5" />
+  </g>
+</svg>
